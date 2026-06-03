@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App – Sid Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <nav>
+      <a class="back-link" href="../index.html">← Back to Portfolio</a>
+      <span class="app-title">Weather App</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="search-section">
+      <form id="search-form" autocomplete="off">
+        <input
+          id="city-input"
+          type="text"
+          placeholder="Enter city name…"
+          required
+        />
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <div id="error-msg" class="error hidden"></div>
+    <div id="loading" class="loading hidden">Fetching weather data…</div>
+
+    <section id="current-weather" class="weather-card hidden">
+      <div class="location">
+        <h2 id="city-name"></h2>
+        <span id="country"></span>
+      </div>
+      <div class="condition">
+        <span id="weather-icon" class="weather-icon"></span>
+        <span id="weather-label" class="weather-label"></span>
+      </div>
+      <div class="temp-row">
+        <span id="temperature" class="temp-main"></span>
+        <div class="temp-details">
+          <span>Feels like <strong id="feels-like"></strong></span>
+          <span>Humidity <strong id="humidity"></strong></span>
+          <span>Wind <strong id="wind-speed"></strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="forecast-section" class="forecast-card hidden">
+      <h3>7-Day Forecast</h3>
+      <div id="forecast-grid" class="forecast-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Free & no API key required</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

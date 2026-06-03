@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sid-portfolio
+  labels:
+    app: sid-portfolio
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sid-portfolio
+  template:
+    metadata:
+      labels:
+        app: sid-portfolio
+    spec:
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: sid-portfolio
+          image: sidhartha1972/sid-portfolio:latest
+          ports:
+            - containerPort: 80
